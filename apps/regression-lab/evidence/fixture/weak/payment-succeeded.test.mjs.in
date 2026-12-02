@@ -1,0 +1,5 @@
+test("accepts both deliveries of the same payment event", () => {
+  const orders = [];
+  assert.equal(handlePaymentSucceeded(event, orders).accepted, true, "initial delivery must be accepted");
+  assert.equal(handlePaymentSucceeded(event, orders).accepted, true, "duplicate delivery must be accepted");
+});

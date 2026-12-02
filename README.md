@@ -33,6 +33,12 @@ See a real generated evidence artifact: [`examples/quickstart/sample-report.md`]
 
 For the engineering decisions, architecture, trade-offs, validation, and project history, see the [`Engineering Case Study`](docs/ENGINEERING_CASE_STUDY.md).
 
+## Interactive Regression Lab
+
+Explore the duplicate-payment case study, compare weak and regression tests, and inspect recorded CLI evidence.
+
+[Regression Lab — source and instructions](apps/regression-lab/README.md)
+
 ## Current status
 
 **Current v0.1 beta source/package version: `0.1.0-beta.2`**

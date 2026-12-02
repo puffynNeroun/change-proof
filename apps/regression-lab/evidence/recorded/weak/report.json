@@ -1,0 +1,205 @@
+{
+  "boundary": {
+    "basedOnBase": true,
+    "reasonCodes": [],
+    "resultingChangedPaths": [
+      "test/payment-succeeded.test.mjs"
+    ],
+    "selectedPathsMatchHead": true,
+    "unchangedPathsMatchBase": true,
+    "valid": true
+  },
+  "command": {
+    "arguments": [
+      "--test",
+      "--test-reporter=tap",
+      "test/payment-succeeded.test.mjs"
+    ],
+    "environmentKeys": [
+      "GIT_CONFIG_GLOBAL",
+      "GIT_CONFIG_NOSYSTEM",
+      "LANG",
+      "LC_ALL",
+      "PATH"
+    ],
+    "executable": "node",
+    "maxStderrBytes": 65536,
+    "maxStdoutBytes": 65536,
+    "timeoutMs": 10000,
+    "workingDirectory": "."
+  },
+  "envelope": {
+    "baseBlobIds": {
+      "src/handle-payment.mjs": "9f69a709d468159e29f10ac8d6ab8544f3291da8",
+      "test/payment-succeeded.test.mjs": "9d5c50153d84d68708c3079ba3f55855b7e5ffa5"
+    },
+    "baseModes": {
+      "src/handle-payment.mjs": "100644",
+      "test/payment-succeeded.test.mjs": "100644"
+    },
+    "excludedChangedPaths": [
+      "src/handle-payment.mjs"
+    ],
+    "headBlobIds": {
+      "src/handle-payment.mjs": "66fc4b9ade0ec15b93d834cd1dbc45af7ad8f836",
+      "test/payment-succeeded.test.mjs": "8c7e1beae0fff7a6fe7bc4bbc66585c974d0715a"
+    },
+    "headChangedPaths": [
+      "src/handle-payment.mjs",
+      "test/payment-succeeded.test.mjs"
+    ],
+    "headModes": {
+      "src/handle-payment.mjs": "100644",
+      "test/payment-succeeded.test.mjs": "100644"
+    },
+    "includedPaths": [
+      "test/payment-succeeded.test.mjs"
+    ],
+    "materializedPaths": [
+      "test/payment-succeeded.test.mjs"
+    ],
+    "requestedIncludedPaths": [
+      "test/payment-succeeded.test.mjs"
+    ],
+    "resultingChangedPaths": [
+      "test/payment-succeeded.test.mjs"
+    ],
+    "stateCBlobIds": {
+      "src/handle-payment.mjs": "9f69a709d468159e29f10ac8d6ab8544f3291da8",
+      "test/payment-succeeded.test.mjs": "8c7e1beae0fff7a6fe7bc4bbc66585c974d0715a"
+    },
+    "stateCModes": {
+      "src/handle-payment.mjs": "100644",
+      "test/payment-succeeded.test.mjs": "100644"
+    }
+  },
+  "expectationProvenance": null,
+  "limitations": [
+    "Only explicitly selected paths were evaluated.",
+    "The result does not prove implementation correctness.",
+    "Worktrees provide state isolation but not a security sandbox.",
+    "Trusted local repository code was executed.",
+    "Dependencies were not discovered automatically.",
+    "Relevant tests were not discovered automatically."
+  ],
+  "reasons": [
+    "The selected head test also passed against the exact base implementation."
+  ],
+  "repository": {
+    "baseCommitId": "0dfbbd8706714556d5a1d56a4846f2644f5f437a",
+    "baseRef": "0dfbbd8706714556d5a1d56a4846f2644f5f437a",
+    "changedPaths": [
+      "src/handle-payment.mjs",
+      "test/payment-succeeded.test.mjs"
+    ],
+    "headCommitId": "ca452f4d2ab07fe5728eafc710df886a4672c6b0",
+    "headRef": "ca452f4d2ab07fe5728eafc710df886a4672c6b0"
+  },
+  "schemaVersion": "0.1",
+  "states": {
+    "stateA": {
+      "assertionObserved": false,
+      "commitId": "0dfbbd8706714556d5a1d56a4846f2644f5f437a",
+      "execution": {
+        "durationMs": 65,
+        "exitCode": 0,
+        "processErrorCode": null,
+        "signal": null,
+        "stderrTruncated": false,
+        "stdoutTruncated": false,
+        "timedOut": false
+      },
+      "failedSubtests": [],
+      "framework": "node:test",
+      "invalidFailure": false,
+      "outcome": "PASS",
+      "reasonCode": "NODE_TEST_PASS",
+      "summary": {
+        "cancelled": 0,
+        "fail": 0,
+        "pass": 1,
+        "skipped": 0,
+        "tests": 1,
+        "todo": 0
+      },
+      "tapVersionPresent": true,
+      "testDiscovered": true,
+      "testExecuted": true
+    },
+    "stateB": {
+      "assertionObserved": false,
+      "commitId": "ca452f4d2ab07fe5728eafc710df886a4672c6b0",
+      "execution": {
+        "durationMs": 56,
+        "exitCode": 0,
+        "processErrorCode": null,
+        "signal": null,
+        "stderrTruncated": false,
+        "stdoutTruncated": false,
+        "timedOut": false
+      },
+      "failedSubtests": [],
+      "framework": "node:test",
+      "invalidFailure": false,
+      "outcome": "PASS",
+      "reasonCode": "NODE_TEST_PASS",
+      "summary": {
+        "cancelled": 0,
+        "fail": 0,
+        "pass": 2,
+        "skipped": 0,
+        "tests": 2,
+        "todo": 0
+      },
+      "tapVersionPresent": true,
+      "testDiscovered": true,
+      "testExecuted": true
+    },
+    "stateC": {
+      "assertionObserved": false,
+      "commitId": "0dfbbd8706714556d5a1d56a4846f2644f5f437a",
+      "execution": {
+        "durationMs": 53,
+        "exitCode": 0,
+        "processErrorCode": null,
+        "signal": null,
+        "stderrTruncated": false,
+        "stdoutTruncated": false,
+        "timedOut": false
+      },
+      "failedSubtests": [],
+      "framework": "node:test",
+      "invalidFailure": false,
+      "outcome": "PASS",
+      "reasonCode": "NODE_TEST_PASS",
+      "summary": {
+        "cancelled": 0,
+        "fail": 0,
+        "pass": 2,
+        "skipped": 0,
+        "tests": 2,
+        "todo": 0
+      },
+      "tapVersionPresent": true,
+      "testDiscovered": true,
+      "testExecuted": true
+    }
+  },
+  "timing": {
+    "durationMs": 307,
+    "startedAt": "2026-12-01T23:38:44.625Z"
+  },
+  "toolVersion": "0.1.0-beta.2",
+  "verdict": "NON_DISCRIMINATING_TESTS",
+  "warnings": [],
+  "workspace": {
+    "cleanupCompleted": true,
+    "cleanupFailureCodes": [],
+    "ownershipValidated": true,
+    "resourcesNotRemoved": 0,
+    "resourcesRegistered": 3,
+    "workspaceRemoved": true,
+    "worktreesCreated": 3,
+    "worktreesRemoved": 3
+  }
+}

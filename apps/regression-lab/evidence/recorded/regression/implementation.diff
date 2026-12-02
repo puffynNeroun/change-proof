@@ -1,0 +1,12 @@
+diff --git a/src/handle-payment.mjs b/src/handle-payment.mjs
+index 9f69a709d468159e29f10ac8d6ab8544f3291da8..66fc4b9ade0ec15b93d834cd1dbc45af7ad8f836 100644
+--- a/src/handle-payment.mjs
++++ b/src/handle-payment.mjs
+@@ -1,4 +1,6 @@
+ export function handlePaymentSucceeded(event, orders) {
+-  orders.push({ paymentEventId: event.id });
++  if (!orders.some((order) => order.paymentEventId === event.id)) {
++    orders.push({ paymentEventId: event.id });
++  }
+   return { accepted: true };
+ }

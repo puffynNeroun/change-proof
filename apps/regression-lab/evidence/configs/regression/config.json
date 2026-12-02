@@ -1,0 +1,43 @@
+{
+  "schemaVersion": "0.1",
+  "repositoryRoot": "../../repository",
+  "baseRef": "fixture",
+  "headRef": "regression",
+  "command": {
+    "executable": "node",
+    "arguments": ["--test", "--test-reporter=tap", "test/payment-succeeded.test.mjs"],
+    "workingDirectory": ".",
+    "environment": {
+      "PATH": "/usr/local/bin:/usr/bin:/bin",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_CONFIG_GLOBAL": "/dev/null"
+    },
+    "timeoutMs": 10000,
+    "maxStdoutBytes": 65536,
+    "maxStderrBytes": 65536
+  },
+  "envelope": { "includedPaths": ["test/payment-succeeded.test.mjs"] },
+  "classification": {
+    "stateA": { "expectedTestCount": 1 },
+    "stateB": { "expectedTestCount": 2 },
+    "stateC": {
+      "expectedTestCount": 2,
+      "expectedFailures": [
+        {
+          "testName": "creates exactly one order across duplicate payment deliveries",
+          "outputIncludes": [
+            "duplicate delivery must leave exactly one order",
+            "code: 'ERR_ASSERTION'",
+            "expected: 1",
+            "actual: 2"
+          ]
+        }
+      ]
+    }
+  },
+  "temporaryParentDirectory": "../../temp",
+  "workspacePrefix": "change-proof-regression-lab-",
+  "outputDirectory": "."
+}
