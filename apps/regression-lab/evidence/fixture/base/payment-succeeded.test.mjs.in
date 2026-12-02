@@ -1,0 +1,10 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { handlePaymentSucceeded } from "../src/handle-payment.mjs";
+
+const event = { id: "evt_payment_001", type: "payment.succeeded" };
+
+test("accepts a successful payment event", () => {
+  const orders = [];
+  assert.deepEqual(handlePaymentSucceeded(event, orders), { accepted: true });
+});

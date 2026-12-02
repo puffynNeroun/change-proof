@@ -1,0 +1,6 @@
+test("creates exactly one order across duplicate payment deliveries", () => {
+  const orders = [];
+  handlePaymentSucceeded(event, orders);
+  handlePaymentSucceeded(event, orders);
+  assert.equal(orders.length, 1, "duplicate delivery must leave exactly one order");
+});

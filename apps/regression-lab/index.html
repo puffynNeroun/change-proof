@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="See which test catches a duplicate payment event in the Change Proof Regression Lab.">
+  <meta name="theme-color" content="#f7f7f4">
+  <title>Change Proof — Regression Lab</title>
+  <link rel="stylesheet" href="./prototype.css">
+  <link rel="icon" href="data:,">
+  <script type="module" src="./prototype.mjs"></script>
+<link rel="stylesheet" href="./portfolio-case.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i></span>
+        <span>Change Proof</span>
+        <span class="brand-section">Regression Lab</span>
+      </div>
+      <span class="mode"><i aria-hidden="true"></i> Interactive fixture</span>
+    </div>
+  </header>
+
+  <main class="shell">
+    <div class="intro">
+      <h1>A passing test<br>can miss the bug.</h1>
+      <p>Change Proof checks new tests against the code before a fix. Try the duplicate-order example. <a href="#case-study" class="cp-jump">How it works ↓</a></p>
+    </div>
+
+    <section class="instrument" aria-label="Duplicate event machine">
+      <div class="instrument-header">
+        <h2>Duplicate event machine</h2>
+        <div class="event-id">
+          <span class="event-type">payment.succeeded</span>
+          <code>evt_payment_001</code>
+          <span class="delivery-count" id="deliveries">×2 deliveries</span>
+        </div>
+      </div>
+
+      <div class="machine" id="machine" data-phase="preview">
+        <div class="column-labels" aria-hidden="true">
+          <span>Event input</span><span>Gate</span><span>Orders</span>
+        </div>
+        <div class="lanes">
+          <div class="chassis" aria-hidden="true"></div>
+          <section class="lane lane-base" data-lane="base" data-gate="leak" aria-labelledby="base-label">
+            <div class="input">
+              <h3 id="base-label">BASE <span>Before fix</span></h3>
+              <div class="token" data-token aria-hidden="true"><i class="bolt"></i><span>evt_payment_001</span></div>
+            </div>
+            <div class="gate">
+              <div class="gate-body" aria-hidden="true">
+                <span class="vents"></span><span class="actuator"><i></i></span><span class="vents"></span>
+              </div>
+              <span class="gate-status" data-gate-status>Duplicate passed</span>
+            </div>
+            <div class="output">
+              <div class="order-total"><strong data-count>2</strong> <span data-unit>orders</span></div>
+              <div class="receipts" aria-hidden="true">
+                <span class="receipt" data-order></span>
+                <span class="receipt receipt-extra" data-order></span>
+              </div>
+            </div>
+            <i class="travel bolt" aria-hidden="true"></i>
+          </section>
+          <section class="lane lane-head" data-lane="head" data-gate="blocked" aria-labelledby="head-label">
+            <div class="input">
+              <h3 id="head-label">HEAD <span>After fix</span></h3>
+              <div class="token" data-token aria-hidden="true"><i class="bolt"></i><span>evt_payment_001</span></div>
+            </div>
+            <div class="gate">
+              <div class="gate-body" aria-hidden="true">
+                <span class="vents"></span><span class="actuator"><i></i></span><span class="vents"></span>
+              </div>
+              <span class="gate-status" data-gate-status>Duplicate blocked</span>
+            </div>
+            <div class="output">
+              <div class="order-total"><strong data-count>1</strong> <span data-unit>order</span></div>
+              <div class="receipts" aria-hidden="true">
+                <span class="receipt" data-order></span>
+                <span class="receipt receipt-extra" data-order hidden></span>
+              </div>
+            </div>
+            <i class="travel bolt" aria-hidden="true"></i>
+          </section>
+        </div>
+      </div>
+
+      <div class="checks">
+        <table aria-label="Fixture test comparison">
+          <thead><tr><td></td><th scope="col">BASE</th><th scope="col">HEAD</th><td></td></tr></thead>
+          <tbody>
+            <tr id="weak-check">
+              <th scope="row">Weak test <small>Checks acceptance</small></th>
+              <td><span class="result" data-weak-base data-result="pass">Pass</span></td>
+              <td><span class="result" data-weak-head data-result="pass">Pass</span></td>
+              <td class="check-summary" data-weak-summary>Misses duplicate</td>
+            </tr>
+            <tr id="regression-check">
+              <th scope="row">Regression test <small>Checks order count</small></th>
+              <td><span class="result" data-regression-base data-result="fail">Fail</span></td>
+              <td><span class="result" data-regression-head data-result="pass">Pass</span></td>
+              <td class="check-summary" data-regression-summary>Catches duplicate</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="console">
+        <ol class="steps" aria-label="Replay progress">
+          <li><span>1</span> First event</li>
+          <li><span>2</span> Duplicate</li>
+          <li><span>3</span> Weak test</li>
+          <li><span>4</span> Regression</li>
+        </ol>
+        <div class="controls" aria-label="Replay controls" role="group">
+          <button class="button button-reset" id="reset" type="button" aria-label="Reset replay"><span aria-hidden="true">↻</span> Reset</button>
+          <button class="button button-quiet" id="previous" type="button" disabled>Back</button>
+          <button class="button button-primary" id="next" type="button">Send first event</button>
+        </div>
+      </div>
+      <p class="sr-only" id="announcement" role="status"></p>
+      <noscript><p class="script-note">Enable JavaScript to replay the fixture.</p></noscript>
+    </section>
+
+    <footer class="notes">Browser fixture · CLI evidence is collected separately in the terminal.</footer>
+  </main>
+<section class="cp-case" id="case-study" aria-labelledby="cp-case-title">
+  <div class="cp-rule"><span>01 / THE CASE</span><span>REGRESSION TEST EVIDENCE</span></div>
+  <h2 id="cp-case-title">Passing tests are not enough.</h2>
+  <p class="cp-lead">A developer fixes a duplicate-order bug. The tests are green. But would the new test have failed before the fix? Change Proof checks exactly that.</p>
+  <div class="cp-story">
+    <div><span class="cp-num">01</span><h3>The bug</h3><p>A payment notification arrives twice. The old handler creates two orders for one payment.</p><strong class="cp-bad">1 payment → 2 orders</strong></div>
+    <div><span class="cp-num">02</span><h3>The fix</h3><p>The developer changes the handler to ignore a repeated event ID in this sequential example.</p><strong class="cp-good">1 payment → 1 order</strong></div>
+    <div><span class="cp-num">03</span><h3>The missing proof</h3><p>A test that checks only acceptance passes on both versions. It never checks the duplicate order.</p><strong>Green ≠ evidence</strong></div>
+  </div>
+  <div class="cp-rule"><span>02 / THE EXPERIMENT</span><span>RECORDED CLI RESULTS</span></div>
+  <h2>Same fix. Two very different tests.</h2>
+  <div class="cp-comparison">
+    <div><h3>Weak test</h3><p>Checks whether both deliveries are accepted.</p><pre><code>assert.equal(handlePaymentSucceeded(event, orders).accepted, true);
+assert.equal(handlePaymentSucceeded(event, orders).accepted, true);</code></pre></div>
+    <div><h3>Regression test</h3><p>Checks whether only one order is created.</p><pre><code>handlePaymentSucceeded(event, orders);
+handlePaymentSucceeded(event, orders);
+assert.equal(orders.length, 1);</code></pre></div>
+  </div>
+  <table class="cp-table">
+    <thead><tr><th scope="col">Selected test</th><th scope="col">Old code</th><th scope="col">Fixed code</th></tr></thead>
+    <tbody><tr><th scope="row">Weak</th><td class="cp-good">PASS</td><td class="cp-good">PASS</td></tr>
+    <tr><th scope="row">Regression</th><td class="cp-bad">FAIL*</td><td class="cp-good">PASS</td></tr></tbody>
+  </table>
+  <p class="cp-note">*Expected assertion failure: one order expected, two created. A useful test detects the observed difference in this scenario.</p>
+  <div class="cp-rule"><span>03 / THE EVIDENCE</span><span>CHANGE PROOF CLI 0.1.0-beta.2</span></div>
+  <h2>Reproducible, not just illustrative.</h2>
+  <p class="cp-lead">The panel above runs a synthetic browser fixture. The results below come from recorded executions of the actual Change Proof CLI.</p>
+  <div class="cp-metrics"><div><strong>5</strong><span>Repeated runs</span></div><div><strong>10</strong><span>CLI experiments</span></div><div><strong>VALID</strong><span>Change boundary</span></div><div><strong>VERIFIED</strong><span>Workspace cleanup</span></div></div>
+  <details class="cp-details"><summary>How Change Proof verifies a test</summary><p>A: old code + old tests establish a baseline. B: fixed code + new tests establish the new behavior. C: old code + selected new tests check whether the test detects the original difference.</p>
+  <p>Weak verdict: <code>NON_DISCRIMINATING_TESTS</code>. Regression verdict: <code>OBSERVED_TEST_DISCRIMINATION</code>.</p><p>The comparison is limited to explicitly selected tests and paths. It does not prove overall correctness or provide a security sandbox. No live payment service is involved.</p></details>
+  <div class="cp-links"><a href="./evidence/recorded/weak/report.md" download>Weak test report ↓</a><a href="./evidence/recorded/regression/report.md" download>Regression report ↓</a><a href="./evidence/recorded/regression/report.json" download>JSON evidence ↓</a><a href="./evidence/recorded/manifest.json" download>Evidence manifest ↓</a></div>
+  <footer class="cp-footer"><div><strong>Change Proof</strong><p>Independent developer tool · Interactive engineering case study</p></div><a href="https://github.com/puffynNeroun/change-proof" target="_blank" rel="noopener noreferrer">Source &amp; quickstart ↗</a></footer>
+</section>
+</body>
+</html>

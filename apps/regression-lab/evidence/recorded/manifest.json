@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "kind": "public evidence subset",
+  "experiment": "duplicate-payment-delivery",
+  "sourceRun": 1,
+  "sourceArchiveSha256": "6575d409b406ebd0099930641623c85b79a18b5acccb3cc2bcf27ac96a601dd2",
+  "tool": {
+    "package": "@changeproof/cli",
+    "version": "0.1.0-beta.2",
+    "entrypoint": "bin/change-proof.mjs",
+    "invocation": "node bin/change-proof.mjs run --config <config>",
+    "sourceCommit": "77102702220dc918193f31f02632bd3a06bafddd",
+    "binTree": "4b4fdec30f6178b24a5fb7c3396ab87487c2aef4",
+    "srcTree": "e39b119b6d852c050e8dff86dcc533c1f0383001",
+    "packageBlob": "813c0ccc9dfcf41a8f1558f0ebece11c8bbf5581"
+  },
+  "runtime": {
+    "node": "v24.16.0",
+    "git": "git version 2.43.0",
+    "platform": "linux",
+    "arch": "x64"
+  },
+  "expectationMode": "manual preregistration (config schema 0.1)",
+  "inputsSha256": {
+    "run.mjs": "6df7c18aadacd01d7f45a3dae55bdce0e9897f4a444430ca7d66d7204d172623",
+    "fixture.mjs": "16a113489cba56ee580ea2d090aeef846222285f0925224488a269eb213c569e",
+    "configs/weak/config.json": "00b7a2206ede8ea5061c46454f10198c4c350748adbc2dbfd3f24acbd009c8c3",
+    "configs/regression/config.json": "bff23488d03a2904583081acc95955c12a14dd650d383cf8d8eff78bf7f09c33",
+    "fixture/base/handle-payment.mjs": "f949dc987a20da20907a51551610b02008a6aab036de5bc68bc5b93d15a274b1",
+    "fixture/base/payment-succeeded.test.mjs.in": "7ca8190f1346725d883774fd03dacb6436169102ca9591d057d86039e3640864",
+    "fixture/head/handle-payment.mjs": "be8ac7af8b23acbb969ace74f5939fb26bea146aa511bcde81167d52fc0b41d5",
+    "fixture/weak/payment-succeeded.test.mjs.in": "94cbf805ab648ef5aad1753353e4b2decf3a2535d3af27a9614ddf8fcbb08400",
+    "fixture/regression/payment-succeeded.test.mjs.in": "640813816d3e297c845627e20fec68b1bf92da4f329d42a4ebc733f658d94582"
+  },
+  "omitted": [
+    "config.json (local PATH)",
+    "run.log (temporary paths)",
+    "original manifest (references omitted artifacts)"
+  ],
+  "artifactsSha256": {
+    "weak/report.json": "8b884dd8083933ebe61b828222be90010ae5dd6ff00d1e569751680ed2e18951",
+    "weak/report.md": "94bf8deeb8e6d952b84eb329239f06a4c076f256dadc7ff71a44e2482a23c97d",
+    "weak/implementation.diff": "581a6e55c01fc2a4cbe1cbbe20ce8e4fc020869228772292a3a9b65fd6c9829f",
+    "weak/test.diff": "7699ce60d485f88e71a010af3de5d76d9f1199f49a6cbb4057a3188c89e10757",
+    "regression/report.json": "c5fe85a07152d3b0b7c2e674420885497a7366b123f4400fddbc1bab4f78acc9",
+    "regression/report.md": "71387cc97d99e3f87d5b13f42560f862cf398990b5221ac7a440fb2e09b32a6b",
+    "regression/implementation.diff": "581a6e55c01fc2a4cbe1cbbe20ce8e4fc020869228772292a3a9b65fd6c9829f",
+    "regression/test.diff": "da4224e971482e699a9f335836cb81ef7452a45de4a421b477d020c63e7d1423"
+  },
+  "repeatability": {
+    "runs": 5,
+    "experiments": 10,
+    "note": "All normalized reports matched per experiment after excluding timing and execution duration fields."
+  }
+}

@@ -1,0 +1,15 @@
+diff --git a/test/payment-succeeded.test.mjs b/test/payment-succeeded.test.mjs
+index 9d5c50153d84d68708c3079ba3f55855b7e5ffa5..08365f291672616c74d0b47a23329ecd2b42838d 100644
+--- a/test/payment-succeeded.test.mjs
++++ b/test/payment-succeeded.test.mjs
+@@ -8,3 +8,10 @@ test("accepts a successful payment event", () => {
+   const orders = [];
+   assert.deepEqual(handlePaymentSucceeded(event, orders), { accepted: true });
+ });
++
++test("creates exactly one order across duplicate payment deliveries", () => {
++  const orders = [];
++  handlePaymentSucceeded(event, orders);
++  handlePaymentSucceeded(event, orders);
++  assert.equal(orders.length, 1, "duplicate delivery must leave exactly one order");
++});
