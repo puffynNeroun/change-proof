@@ -37,6 +37,8 @@ For the engineering decisions, architecture, trade-offs, validation, and project
 
 Explore the duplicate-payment case study, compare weak and regression tests, and inspect recorded CLI evidence.
 
+[Open the live Regression Lab](https://change-proof-regression-lab.pages.dev/)
+
 [Regression Lab — source and instructions](apps/regression-lab/README.md)
 
 ## Current status
